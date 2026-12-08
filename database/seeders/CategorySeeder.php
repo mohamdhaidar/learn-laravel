@@ -13,16 +13,6 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = [
-            ['name' => 'Work'],
-            ['name' => 'Personal'],
-            ['name' => 'sport'],
-            ['name' => 'project'],
-            ['name' => 'Hobby'],
-        ];
-
-        foreach ($categories as $category) {
-            Category::create($category);
-        }
+        Category::factory()->count(10)->create();
     }
 }

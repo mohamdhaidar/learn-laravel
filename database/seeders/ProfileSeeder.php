@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Profile;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -13,29 +14,8 @@ class ProfileSeeder extends Seeder
      */
     public function run(): void
     {
-        $profiles = [
-            [
-                'user_id' => 1,
-                'bio' => 'Laravel backend developer',
-                'phone' => '0999000001',
-                'address' => 'Damascus'
-            ],
-            [
-                'user_id' => 2,
-                'bio' => 'PHP and MySQL learner',
-                'phone' => '0999000002',
-                'address' => 'Aleppo',
-            ],
-            [
-                'user_id' => 3,
-                'bio' => 'API development practice',
-                'phone' => '0999000003',
-                'address' => 'Homs',
-            ]
-        ];
-
-        foreach($profiles as $profile){
-            Profile::create($profile);
-        }
+        User::doesntHave('profile')->get()->each(function ($user) {
+            Profile::factory()->create(['user_id' => $user->id]);
+        });
     }
 }
